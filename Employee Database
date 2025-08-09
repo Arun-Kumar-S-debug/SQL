@@ -1,0 +1,49 @@
+CREATE TABLE General_Information(
+  Name varchar(100) NOT NULL,
+  Employee_id varchar(30) PRIMARY KEY,
+  Gender varchar(3) NOT NULL,
+  Roll varchar(50) NOT NULL,
+  DOB DATE NOT NULL);
+  
+CREATE TABLE Contact_Details(
+  Employee_id varchar(30) PRIMARY KEY,
+  Phone_no varchar(15) UNIQUE,
+  Email_id varchar(25) UNIQUE,
+  Address varchar(150) NOT NULL,
+  FOREIGN KEY (Employee_id) REFERENCES General_Information(Employee_id)); 
+  
+CREATE TABLE Work_Details(
+  Employee_id varchar(30) PRIMARY KEY,
+  Date_Of_Joining DATE,
+  Experience varchar(20) NOT NULL,
+  Location varchar(50) NOT NULL,
+  FOREIGN KEY(Employee_id) REFERENCES General_Information(Employee_id));
+  
+CREATE TABLE Bank_and_Salary_Details(
+  Employee_id varchar(30) PRIMARY KEY,
+  Account_No INT UNIQUE,
+  IFSC_CODE varchar(20),
+  Salary_Per_Month INT NOT NULL,
+  EPF_No varchar(30) UNIQUE,
+  FOREIGN KEY(Employee_id) REFERENCES General_Information(Employee_id)
+  );
+  
+  INSERT INTO General_Information VALUES
+("Akash","100","M","FrontEnd Develepor","2005-05-23"),
+("Dhana","101","M","BackEnd Developer","2005-08-13"),
+("Sakthi","102","M","FullStack Developer","2003-11-28");
+
+INSERT INTO Contact_Details VALUES
+("100","64654665535","Akash@gmail.com","perumbakkam govt arts and science collage"),
+("101","65445645776","Dhana@gmail.com","perumbakkam govt arts and science collage"),
+("102","77987656455","Sakthi@gmail.com","perumbakkam govt arts and science collage");
+
+INSERT INTO Work_Details VALUES
+("100","2025-06-23","3","Chennai"),
+("101","2023-08-30","8","Chennai"),
+("102","2022-11-08","0","Chennai");
+
+INSERT INTO Bank_and_Salary_Details VALUES
+("100",3435432,"FF456R6",65000,"45646545454"),
+("101",8908786,"GJHSDF6",75000,"45646545447"),
+("102",5346556,"GFWT7BU",32000,"45646545494");
